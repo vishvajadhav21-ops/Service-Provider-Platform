@@ -9,7 +9,7 @@ const generateToken = require("../utils/jwtUtil");
  */
 const register = async (req, res) => {
   try {
-    const { name, email, password, role , phone } = req.body;
+    const { name, email, password, role , phone , place } = req.body;
 
     // 1. Check if user exists
     const existingUser = await User.findOne({ email });
@@ -26,7 +26,8 @@ const register = async (req, res) => {
       email,
       password: hashedPassword,
       role,
-      phone
+      phone,
+      place
     });
 
     // 4. Generate JWT
@@ -40,6 +41,7 @@ const register = async (req, res) => {
         name: user.name,
         email: user.email,
         role: user.role,
+        place : user.place
       }
     });
   } catch (error) {
@@ -78,7 +80,8 @@ const login = async (req, res) => {
         id: user._id,
         name: user.name,
         email: user.email,
-        role: user.role
+        role: user.role,
+        place: user.place
       }
     });
   } catch (error) {

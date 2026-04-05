@@ -49,8 +49,8 @@ const getMyBookings = async (req, res) => {
       ]
     })
       .populate("service", "title category pricePerHour")
-      .populate("customer", "name email")
-      .populate("provider", "name email")
+      .populate("customer", "name email place phone")
+      .populate("provider", "name email place phone")
       .sort({ createdAt: -1 });
 
     res.status(200).json(bookings);

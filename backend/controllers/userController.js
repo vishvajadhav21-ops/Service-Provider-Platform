@@ -20,7 +20,7 @@ const getMyProfile = async (req, res) => {
  */
 const updateMyProfile = async (req, res) => {
   try {
-    const { name, phone } = req.body;
+    const { name, phone, place} = req.body;
 
     const user = await User.findByIdAndUpdate(
       req.user._id,

@@ -3,16 +3,18 @@ const express = require('express');
 const dotenv = require('dotenv');
 dotenv.config();
 
+
 const userRoutes = require('./routes/userRoutes.js')
 const bookingRoutes = require('./routes/bookingRoutes.js')
 const serviceRoutes = require('./routes/serviceRoutes.js')
 const authRoutes = require('./routes/authRoutes.js')
 
 const mongoose = require('mongoose');
+const cors = require("cors");
 
 // express app
 const app = express();
-
+app.use(cors()); 
 app.use(express.json());
 
 // middlewares
@@ -23,11 +25,11 @@ app.use( (req , res , next) =>{
 })
       
 // user 
-app.use('/api/user' , userRoutes)
+app.use('/api/users' , userRoutes)
 //booking
-app.use('/api/booking' , bookingRoutes)
+app.use('/api/bookings' , bookingRoutes)
 //service
-app.use('/api/service' , serviceRoutes)
+app.use('/api/services' , serviceRoutes)
 //authenticatation
 app.use('/api/auth' , authRoutes)
 

@@ -3,27 +3,30 @@ const {
   createService,
   getAllServices,
   getMyServices,
+  getAllServicesAdmin,  // ✅ add this
   updateService,
-  deleteService
+  deleteService,
 } = require("../controllers/serviceController");
 
-const protect = require("../middlewares/authMiddleware");
+const protect   = require("../middlewares/authMiddleware");
 const adminOnly = require("../middlewares/adminMiddleware");
 
 const router = express.Router();
 
-// Public
-router.get("/", getAllServices);
+// ⚠️ Fixed paths MUST come before /:id
 
-// Provider
-router.post("/", protect, createService);
-router.get("/my", protect, getMyServices);
-router.put("/:id", protect, updateService);
+// ── Public ──
+router.get("/",            getAllServices);                        // all active
 
-// Provider or Admin
-router.delete("/:id", protect, deleteService);
+// ── Fixed paths first (before /:id) ──
+router.get("/my",          protect,            getMyServices);    // provider own
+router.get("/admin/all",   protect, adminOnly, getAllServicesAdmin); // admin all
 
-// Admin example
-router.get("/admin/all", protect, adminOnly, getAllServices);
+// ── POST ──
+router.post("/",           protect,            createService);    // provider
+
+// ── Dynamic last ──
+router.put("/:id",         protect,            updateService);    // provider
+router.delete("/:id",      protect,            deleteService);    // provider/admin
 
 module.exports = router;

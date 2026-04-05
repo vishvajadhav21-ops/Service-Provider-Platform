@@ -34,7 +34,7 @@ const createService = async (req, res) => {
 const getAllServices = async (req, res) => {
   try {
     const services = await Service.find({ isActive: true })
-      .populate("provider", "name email role");
+      .populate("provider", "name email role place phone");
 
     res.status(200).json(services);
   } catch (error) {
@@ -116,9 +116,26 @@ const deleteService = async (req, res) => {
   }
 };
 
+/**
+ * @desc    Get ALL services including inactive (Admin)
+ * @route   GET /api/services/admin/all
+ * @access  Private (Admin)
+ */
+const getAllServicesAdmin = async (req, res) => {
+  try {
+    const services = await Service.find()
+      .populate("provider", "name email role place phone")
+      .sort({ createdAt: -1 });
+    res.status(200).json(services);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
 module.exports = {
   createService,
   getAllServices,
+    getAllServicesAdmin,
   getMyServices,
   updateService,
   deleteService

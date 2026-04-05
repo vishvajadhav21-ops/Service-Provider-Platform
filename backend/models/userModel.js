@@ -30,7 +30,13 @@ const userSchema = new mongoose.Schema(
     },
 
     phone: {
-      type: String
+      type: String,
+      required :true
+    },
+
+    place :{
+    type : String,
+    required : true
     },
 
     isVerified: {
